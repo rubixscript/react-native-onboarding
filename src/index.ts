@@ -3,7 +3,7 @@ export { Onboarding, useOnboarding } from './components/Onboarding';
 
 // Simple Onboarding Screen - A simple, customizable onboarding component
 export { SimpleOnboardingScreen } from './components';
-export type { SimpleSlide } from './components';
+export type { SimpleSlide, FormField, UserData } from './components';
 
 // Slide Components
 export {
