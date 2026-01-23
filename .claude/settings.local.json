@@ -9,7 +9,12 @@
       "Bash(netstat:*)",
       "Bash(xargs:*)",
       "Bash(npm view:*)",
-      "Bash(npm install --legacy-peer-deps)"
+      "Bash(npm install --legacy-peer-deps)",
+      "Bash(dir:*)",
+      "Bash(copy \"C:\\\\Users\\\\reddi\\\\Documents\\\\ReactWS\\\\reactnative-ui-components\\\\flip-clock-lib\\\\example-app\\\\assets\\\\*.png\" \"C:\\\\Users\\\\reddi\\\\Documents\\\\ReactWS\\\\reactnative-ui-components\\\\onboarding-lib\\\\example\\\\assets\"\")",
+      "Bash(taskkill:*)",
+      "Bash(taskkill //f //fi \"eq 8086\")",
+      "Bash(npm install:*)"
     ]
   }
 }

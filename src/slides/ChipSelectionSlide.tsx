@@ -25,7 +25,7 @@ interface ChipSelectionSlideData {
   minSelections?: number;
   maxSelections?: number;
   required?: boolean;
-  categoryColors?: Record<string, { background: string; text: string }>;
+  categoryColors?: Record<string, { background: string; text: string; border?: string }>;
   backgroundColor?: string;
   gradientColors?: string[];
   onSubmit?: (selectedValues: any[]) => void;
@@ -82,7 +82,10 @@ export const ChipSelectionSlide: React.FC<ChipSelectionSlideProps> = ({ data, th
     }
 
     if (chip.category && categoryColors && categoryColors[chip.category]) {
-      return categoryColors[chip.category];
+      return {
+        ...categoryColors[chip.category],
+        border: categoryColors[chip.category].border || theme.colors.border,
+      };
     }
 
     return {

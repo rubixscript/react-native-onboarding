@@ -105,8 +105,8 @@ export const RatingSlide: React.FC<RatingSlideProps> = ({ data, theme, darkMode,
           onPressIn={() => handlePressIn(index)}
           onPressOut={() => handlePressOut(index)}
           onPress={() => handleRatingPress(value)}
-          onPressInWeb={() => setHoveredRating(value)}
-          onPressOutWeb={() => setHoveredRating(null)}
+          onHoverIn={() => setHoveredRating(value)}
+          onHoverOut={() => setHoveredRating(null)}
           style={animatedStyle}
           entering={FadeInDown.delay(400 + index * 50).duration(300).springify()}
         >
