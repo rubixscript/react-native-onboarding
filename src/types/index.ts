@@ -4,7 +4,7 @@ import { ImageSourcePropType, ViewStyle, TextStyle, ImageStyle, Animated } from 
 // SLIDE TYPES
 // ============================================================================
 
-export type SlideType = 'image' | 'icon' | 'form' | 'video' | 'custom';
+export type SlideType = 'image' | 'icon' | 'form' | 'video' | 'multiple-choice' | 'slider' | 'rating' | 'chip-selection' | 'custom';
 
 export interface BaseSlideData {
   id: string;
@@ -69,13 +69,87 @@ export interface VideoSlideData extends BaseSlideData {
   poster?: ImageSourcePropType;
 }
 
+export interface ChoiceOption {
+  id: string;
+  label: string;
+  icon?: {
+    name: string;
+    type?: 'ionicons' | 'material' | 'material-community' | 'font-awesome';
+    color?: string;
+  };
+  value: any;
+}
+
+export interface MultipleChoiceSlideData extends BaseSlideData {
+  type: 'multiple-choice';
+  question: string;
+  options: ChoiceOption[];
+  mode: 'single' | 'multiple';
+  required?: boolean;
+  minSelections?: number;
+  maxSelections?: number;
+  onSubmit?: (selectedValues: any[]) => void;
+}
+
+export interface SliderSlideData extends BaseSlideData {
+  type: 'slider';
+  question: string;
+  min: number;
+  max: number;
+  step?: number;
+  defaultValue?: number;
+  showValue?: boolean;
+  valueDisplay?: 'number' | 'emoji' | 'icon' | 'custom';
+  valueLabels?: Array<{ value: number; label: string; emoji?: string; icon?: string }>;
+  unit?: string;
+  onSubmit?: (value: number) => void;
+}
+
+export interface RatingLabel {
+  value: number;
+  label: string;
+  emoji?: string;
+}
+
+export interface RatingSlideData extends BaseSlideData {
+  type: 'rating';
+  question: string;
+  maxRating: number;
+  defaultRating?: number;
+  ratingType: 'stars' | 'emoji' | 'number';
+  showLabels?: boolean;
+  ratingLabels?: RatingLabel[];
+  required?: boolean;
+  onSubmit?: (rating: number) => void;
+}
+
+export interface ChipOption {
+  id: string;
+  label: string;
+  icon?: string;
+  category?: string;
+  value: any;
+}
+
+export interface ChipSelectionSlideData extends BaseSlideData {
+  type: 'chip-selection';
+  question: string;
+  chips: ChipOption[];
+  multiSelect?: boolean;
+  minSelections?: number;
+  maxSelections?: number;
+  required?: boolean;
+  categoryColors?: Record<string, { background: string; text: string }>;
+  onSubmit?: (selectedValues: any[]) => void;
+}
+
 export interface CustomSlideData extends BaseSlideData {
   type: 'custom';
   component: React.ComponentType<any>;
   props?: Record<string, any>;
 }
 
-export type SlideData = ImageSlideData | IconSlideData | FormSlideData | VideoSlideData | CustomSlideData;
+export type SlideData = ImageSlideData | IconSlideData | FormSlideData | VideoSlideData | MultipleChoiceSlideData | SliderSlideData | RatingSlideData | ChipSelectionSlideData | CustomSlideData;
 
 // ============================================================================
 // THEME TYPES
@@ -232,7 +306,7 @@ export interface NavigationButtonProps {
 // PRESET TYPES
 // ============================================================================
 
-export type OnboardingPreset = 'image' | 'imageGradient' | 'icon' | 'modern' | 'minimal' | 'gradient';
+export type OnboardingPreset = 'image' | 'imageGradient' | 'icon' | 'modern' | 'minimal' | 'gradient' | 'comprehensive';
 
 export interface PresetConfig {
   theme: OnboardingTheme;

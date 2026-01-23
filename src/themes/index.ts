@@ -518,6 +518,83 @@ export const gradientPreset: PresetConfig = {
 };
 
 // ============================================================================
+// COMPREHENSIVE STYLE PRESET - Feature-rich theme with all new slide types
+// ============================================================================
+
+export const comprehensiveStyleTheme: OnboardingTheme = {
+  colors: {
+    primary: '#6366F1',
+    secondary: '#8B5CF6',
+    background: '#F9FAFB',
+    surface: '#FFFFFF',
+    text: {
+      primary: '#111827',
+      secondary: '#6B7280',
+      inverse: '#FFFFFF',
+    },
+    border: '#E5E7EB',
+    overlay: 'rgba(0, 0, 0, 0.05)',
+  },
+  typography: {
+    title: {
+      ...createBaseTypography().title,
+      fontSize: 28,
+      color: '#111827',
+    },
+    description: {
+      ...createBaseTypography().description,
+      fontSize: 16,
+      color: '#6B7280',
+    },
+    button: {
+      ...createBaseTypography().button,
+      fontSize: 16,
+      color: '#FFFFFF',
+    },
+    label: {
+      ...createBaseTypography().label,
+      fontSize: 14,
+      color: '#4B5563',
+    },
+  },
+  spacing: createSpacing(),
+  borderRadius: createBorderRadius(),
+  shadows: createShadows(),
+};
+
+export const comprehensiveStylePreset: PresetConfig = {
+  theme: comprehensiveStyleTheme,
+  navigation: {
+    style: 'progress-bar',
+    position: 'top',
+    showSkip: true,
+    showBack: true,
+    skipLabel: 'Skip',
+    backLabel: 'Back',
+    nextLabel: 'Next',
+    doneLabel: 'Get Started',
+  },
+  animation: {
+    type: 'slide',
+    duration: 350,
+  },
+  defaultSlideStyles: {
+    title: {
+      fontSize: 24,
+      marginBottom: 16,
+      fontWeight: '700',
+      textAlign: 'center',
+    },
+    description: {
+      fontSize: 15,
+      textAlign: 'center',
+      paddingHorizontal: 24,
+      lineHeight: 22,
+    },
+  },
+};
+
+// ============================================================================
 // THEME GETTERS
 // ============================================================================
 
@@ -529,6 +606,7 @@ export const getTheme = (preset: string): OnboardingTheme => {
     modern: modernTheme,
     minimal: minimalTheme,
     gradient: gradientTheme,
+    comprehensive: comprehensiveStyleTheme,
   };
   return themes[preset] || modernTheme;
 };
@@ -541,6 +619,7 @@ export const getPreset = (preset: string): PresetConfig => {
     modern: modernPreset,
     minimal: minimalPreset,
     gradient: gradientPreset,
+    comprehensive: comprehensiveStylePreset,
   };
   return presets[preset] || modernPreset;
 };
@@ -564,12 +643,14 @@ export default {
   modernTheme,
   minimalTheme,
   gradientTheme,
+  comprehensiveStyleTheme,
   imageStylePreset,
   imageGradientPreset,
   iconStylePreset,
   modernPreset,
   minimalPreset,
   gradientPreset,
+  comprehensiveStylePreset,
   getTheme,
   getPreset,
   mergeTheme,

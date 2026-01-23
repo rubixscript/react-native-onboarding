@@ -11,6 +11,10 @@ export {
   IconSlide,
   FormSlide,
   VideoSlide,
+  MultipleChoiceSlide,
+  SliderSlide,
+  RatingSlide,
+  ChipSelectionSlide,
   SlideRenderer,
 } from './slides';
 
@@ -29,12 +33,14 @@ export {
   modernTheme,
   minimalTheme,
   gradientTheme,
+  comprehensiveStyleTheme,
   imageStylePreset,
   imageGradientPreset,
   iconStylePreset,
   modernPreset,
   minimalPreset,
   gradientPreset,
+  comprehensiveStylePreset,
   getTheme,
   getPreset,
   mergeTheme,
@@ -45,6 +51,10 @@ export {
   createImageSlide,
   createIconSlide,
   createFormSlide,
+  createMultipleChoiceSlide,
+  createSliderSlide,
+  createRatingSlide,
+  createChipSelectionSlide,
 } from './presets';
 
 // Preset Slides & Configs (style-based)
@@ -53,10 +63,12 @@ export {
   modernStyleSlides,
   minimalStyleSlides,
   gradientStyleSlides,
+  comprehensiveStyleSlides,
   iconStyleConfig,
   modernStyleConfig,
   minimalStyleConfig,
   gradientStyleConfig,
+  comprehensiveStyleConfig,
   getPresetSlides,
   getPresetConfig,
 } from './presets';
