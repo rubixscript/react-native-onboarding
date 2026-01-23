@@ -4,7 +4,12 @@
       "Bash(git clone:*)",
       "Bash(npm install)",
       "Bash(npm run build:*)",
-      "Bash(npx expo start:*)"
+      "Bash(npx expo start:*)",
+      "Bash(taskkill //f //fi \"eq 8081\")",
+      "Bash(netstat:*)",
+      "Bash(xargs:*)",
+      "Bash(npm view:*)",
+      "Bash(npm install --legacy-peer-deps)"
     ]
   }
 }
